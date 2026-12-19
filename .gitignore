@@ -1,1 +1,13 @@
+# Dependências instaladas pelo npm (recriadas com "npm install")
+node_modules
+
+# Versão final gerada por "npm run build"
+dist
+
+# Variáveis de ambiente locais (use .env.example como modelo)
+.env
+.env.local
+
+# Arquivos do sistema e de log
 .DS_Store
+*.log
