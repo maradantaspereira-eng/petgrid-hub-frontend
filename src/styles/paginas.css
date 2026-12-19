@@ -1,0 +1,521 @@
+/* Estilos específicos das páginas e dos componentes de produto. */
+
+/* ---------- Estrutura comum das páginas ---------- */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-5);
+}
+
+/* Páginas de formulário e detalhes: largura menor, mais confortável de ler. */
+.pagina--estreita {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Botão solto na página (ex.: "Voltar para a lista") fica à esquerda, sem esticar. */
+.pagina > .botao {
+  align-self: flex-start;
+}
+
+/* O Alerta já tem margem inferior; dentro de .pagina o gap cuida do espaço. */
+.pagina > .alerta {
+  margin-bottom: 0;
+}
+
+.titulo-pagina {
+  font-size: 1.6rem;
+}
+
+.subtitulo-pagina {
+  margin-top: calc(var(--espaco-4) * -1);
+  color: var(--cor-texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.titulo-secao {
+  font-size: 1.3rem;
+  margin-bottom: var(--espaco-4);
+}
+
+/* Título com botão ao lado; no celular, o botão desce para a linha de baixo. */
+.titulo-com-acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+
+.titulo-com-acao .titulo-secao {
+  margin-bottom: 0;
+}
+
+/* ---------- Painel ---------- */
+.destaque {
+  text-align: center;
+}
+
+.destaque__imagem {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto var(--espaco-4);
+}
+
+.destaque__texto h1 {
+  font-size: 1.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.destaque__texto p {
+  margin-top: var(--espaco-1);
+  color: var(--cor-subtitulo);
+}
+
+.indicador .cartao__titulo {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--cor-texto-apoio);
+}
+
+.indicador__valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cor-titulo);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Com 5 colunas, os cartões ficam mais estreitos: fonte e espaçamento menores
+   para o valor em reais caber em uma linha. */
+@media (min-width: 1200px) {
+  .indicador {
+    padding: var(--espaco-4);
+  }
+
+  .indicador__valor {
+    font-size: 1.4rem;
+    white-space: nowrap;
+  }
+}
+
+.cartao--alerta .indicador__valor {
+  color: var(--cor-alerta);
+}
+
+.cartao--sucesso .indicador__valor {
+  color: var(--cor-sucesso);
+}
+
+.cartao--perigo .indicador__valor {
+  color: var(--cor-perigo);
+}
+
+.cartao--info .indicador__valor {
+  color: var(--cor-info);
+}
+
+.indicador__detalhe {
+  margin-top: var(--espaco-1);
+  font-size: 0.875rem;
+  color: var(--cor-texto-apoio);
+}
+
+/* Link do indicador: área de toque de 44 px de altura. */
+.indicador__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  min-height: var(--alvo-toque);
+  margin-top: var(--espaco-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.indicador__link:hover {
+  text-decoration: underline;
+}
+
+.secao-alertas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.secao-alertas > .alerta {
+  margin-bottom: 0;
+}
+
+.lista-alertas {
+  list-style: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.lista-alertas__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3) var(--espaco-4);
+  border-bottom: 1px solid var(--cor-fundo-alternar);
+}
+
+.lista-alertas__item:last-child {
+  border-bottom: none;
+}
+
+.lista-alertas__item:hover {
+  background: var(--cor-fundo-destaque);
+}
+
+.lista-alertas__item small {
+  display: block;
+  color: var(--cor-texto-apoio);
+  font-size: 0.875rem;
+}
+
+.lista-alertas__nome {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .lista-alertas__item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .lista-alertas__item .grupo-etiquetas {
+    justify-content: flex-end;
+  }
+
+  .destaque__texto h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- Lista de produtos ---------- */
+.barra-ferramentas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  padding: var(--espaco-4);
+  background: var(--cor-fundo-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.barra-ferramentas__filtros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-3);
+}
+
+.barra-ferramentas__visualizacao {
+  display: flex;
+  gap: var(--espaco-1);
+  align-self: flex-start;
+  padding: var(--espaco-1);
+  background: var(--cor-fundo-alternar);
+  border-radius: var(--raio-pequeno);
+}
+
+/* Tablet: busca na linha de cima, os dois filtros lado a lado embaixo. */
+@media (min-width: 768px) {
+  .barra-ferramentas__filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .barra-ferramentas__filtros > .campo:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Computador: busca e filtros na mesma linha. */
+@media (min-width: 1024px) {
+  .barra-ferramentas__filtros {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .barra-ferramentas__filtros > .campo:first-child {
+    grid-column: auto;
+  }
+
+  .barra-ferramentas {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .barra-ferramentas__filtros {
+    flex: 1;
+  }
+}
+
+.resumo-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-toque);
+  margin-bottom: var(--espaco-3);
+  color: var(--cor-texto-suave);
+}
+
+/* Cartão de produto */
+.cartao-produto {
+  background: var(--cor-fundo-suave);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cartao-produto:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-elevada);
+}
+
+.cartao-produto .cartao__titulo a {
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.cartao-produto .cartao__titulo a:hover {
+  color: var(--cor-titulo);
+  text-decoration: underline;
+}
+
+.cartao-produto__preco {
+  margin-top: var(--espaco-3);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cor-titulo);
+}
+
+/* Lista de dados (rótulo e valor) usada no cartão e nos detalhes. */
+.lista-dados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+}
+
+.lista-dados > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+}
+
+.lista-dados dt {
+  font-weight: 700;
+  color: var(--cor-rotulo);
+}
+
+.lista-dados dt::after {
+  content: ':';
+}
+
+.lista-dados dd {
+  overflow-wrap: anywhere;
+}
+
+/* Na página de detalhes, a lista vira uma grade de 1, 2 ou 3 colunas. */
+.lista-dados--detalhes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-3);
+}
+
+.lista-dados--detalhes > div {
+  flex-direction: column;
+  gap: 0;
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--cor-fundo-suave);
+  border-radius: var(--raio-pequeno);
+}
+
+.lista-dados--detalhes dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto-apoio);
+}
+
+.lista-dados--detalhes dt::after {
+  content: '';
+}
+
+.lista-dados--detalhes dd {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+@media (min-width: 768px) {
+  .lista-dados--detalhes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lista-dados--detalhes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Na página de detalhes o título do cartão é o <h1> da página. */
+.pagina--estreita .cartao h1.cartao__titulo {
+  font-size: 1.5rem;
+  color: var(--cor-titulo);
+}
+
+/* Tabela com rolagem horizontal própria */
+.tabela-rolagem {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  /* Espaço para as tooltips da primeira linha não ficarem cortadas. */
+  padding-top: var(--espaco-1);
+}
+
+.tabela {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.tabela thead {
+  background: var(--gradiente-marca);
+  color: #ffffff;
+}
+
+.tabela th {
+  padding: var(--espaco-3);
+  text-align: left;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: var(--espaco-2) var(--espaco-3);
+  border-bottom: 1px solid var(--cor-fundo-alternar);
+  vertical-align: middle;
+}
+
+.tabela tbody tr:hover {
+  background: var(--cor-fundo-destaque);
+}
+
+/* Coluna do produto mais larga, para o nome não quebrar em muitas linhas. */
+.tabela td:first-child {
+  min-width: 220px;
+}
+
+.tabela__nome {
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.tabela__marca {
+  display: block;
+  color: var(--cor-texto-apoio);
+}
+
+.tabela__acoes {
+  display: flex;
+  gap: var(--espaco-1);
+}
+
+/* ---------- Formulário ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-5);
+}
+
+.formulario > .alerta {
+  margin-bottom: 0;
+}
+
+.formulario__nota {
+  color: var(--cor-texto-apoio);
+  font-size: 0.9rem;
+}
+
+.formulario__grupo {
+  border: none;
+  min-width: 0;
+}
+
+.formulario__grupo legend {
+  width: 100%;
+  margin-bottom: var(--espaco-3);
+  padding-bottom: var(--espaco-2);
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cor-titulo);
+}
+
+.formulario__acoes {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--espaco-2);
+}
+
+/* No celular, os botões do formulário ocupam toda a largura. */
+.formulario__acoes .botao {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .formulario__acoes {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .formulario__acoes .botao {
+    width: auto;
+  }
+}
+
+/* ---------- Página 404 ---------- */
+.pagina-404 {
+  text-align: center;
+}
+
+.pagina-404__codigo {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--gradiente-marca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pagina-404 .titulo-pagina {
+  margin: var(--espaco-2) 0 var(--espaco-3);
+}
+
+.pagina-404__endereco {
+  padding: 2px var(--espaco-2);
+  background: var(--cor-fundo-alternar);
+  border-radius: var(--raio-pequeno);
+  overflow-wrap: anywhere;
+}
+
+.pagina-404__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-5);
+}
