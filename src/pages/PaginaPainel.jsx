@@ -37,46 +37,41 @@ export default function PaginaPainel({ produtos, categorias, carregando, erro, a
   const cartoesIndicador = [
     {
       titulo: 'Total de produtos',
-      icone: '📦',
-      variante: 'padrao',
       valor: indicadores.totalProdutos,
       link: { texto: 'Ver todos', filtro: '' },
     },
     {
       titulo: 'Alertas de estoque',
-      icone: '📉',
-      variante: 'alerta',
       valor: indicadores.estoqueCritico,
       detalhe: 'estoque atual menor ou igual ao mínimo',
       link: { texto: 'Ver estoque baixo', filtro: 'estoque-baixo' },
     },
     {
       titulo: 'Valor do estoque',
-      icone: '💰',
-      variante: 'sucesso',
+      emEtiqueta: true,
       valor: formatarMoeda(indicadores.valorEstoque),
-      detalhe: 'soma de estoque x preço de venda',
+      detalhe: 'quantidade em estoque vezes o preço de venda',
     },
     {
       titulo: 'Validade em alerta',
-      icone: '⏰',
-      variante: 'perigo',
       valor: indicadores.vencidos + indicadores.aVencer,
       detalhe: `${pluralizar(indicadores.vencidos, 'vencido', 'vencidos')} e ${indicadores.aVencer} a vencer em 30 dias`,
       link: { texto: 'Ver validade', filtro: 'validade-alerta' },
     },
     {
       titulo: 'Categorias',
-      icone: '🏷️',
-      variante: 'info',
       valor: indicadores.totalCategorias,
       detalhe: categorias.map((c) => c.nome).join(', '),
     },
   ]
 
   return (
-    <div className="pagina">
+    <div className="pagina pagina--painel">
       <section className="destaque">
+        <div className="destaque__texto">
+          <h1>PetGrid Hub</h1>
+          <p>Controle de produtos, estoque e validade do pet shop.</p>
+        </div>
         <img
           className="destaque__imagem"
           src={imagemPets}
@@ -84,10 +79,6 @@ export default function PaginaPainel({ produtos, categorias, carregando, erro, a
           width="1200"
           height="675"
         />
-        <div className="destaque__texto">
-          <h1>PetGrid Hub</h1>
-          <p>Gestão inteligente de produtos e estoque de pet shop.</p>
-        </div>
       </section>
 
       {erro && (
@@ -95,7 +86,7 @@ export default function PaginaPainel({ produtos, categorias, carregando, erro, a
           tipo="erro"
           titulo="Erro ao carregar dados"
           acoes={
-            <Botao variante="secundario" icone="🔄" onClick={aoTentarNovamente}>
+            <Botao variante="secundario" onClick={aoTentarNovamente}>
               Tentar novamente
             </Botao>
           }
@@ -118,16 +109,15 @@ export default function PaginaPainel({ produtos, categorias, carregando, erro, a
                   key={cartao.titulo}
                   titulo={cartao.titulo}
                   nivelTitulo={3}
-                  icone={cartao.icone}
-                  variante={cartao.variante}
+                  variante="numero"
                   className="indicador"
                 >
-                  <p className="indicador__valor">{cartao.valor}</p>
+                  <p className={`indicador__valor${cartao.emEtiqueta ? ' indicador__valor--etiqueta' : ''}`}>{cartao.valor}</p>
                   {cartao.detalhe && <p className="indicador__detalhe">{cartao.detalhe}</p>}
                   {cartao.link && (
                     // Link com "state": leva dados para a próxima página sem colocá-los na URL.
                     <Link to="/produtos" state={{ situacao: cartao.link.filtro }} className="indicador__link">
-                      {cartao.link.texto} <span aria-hidden="true">→</span>
+                      {cartao.link.texto}
                     </Link>
                   )}
                 </Cartao>
@@ -140,7 +130,7 @@ export default function PaginaPainel({ produtos, categorias, carregando, erro, a
               <h2 id="titulo-alertas" className="titulo-secao">
                 Produtos em alerta ({emAlerta.length})
               </h2>
-              <Botao icone="➕" onClick={() => navigate('/produtos/novo')}>
+              <Botao onClick={() => navigate('/produtos/novo')}>
                 Cadastrar produto
               </Botao>
             </div>
@@ -161,8 +151,8 @@ export default function PaginaPainel({ produtos, categorias, carregando, erro, a
                           {produto.nome}
                         </Link>
                         <small>
-                          {nomeCategoria(categorias, produto)} | estoque {produto.estoque_atual} (mín.{' '}
-                          {produto.estoque_minimo})
+                          {nomeCategoria(categorias, produto)}, {produto.estoque_atual} em estoque, mínimo{' '}
+                          {produto.estoque_minimo}
                         </small>
                       </div>
                       <div className="grupo-etiquetas">

@@ -4,6 +4,9 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App'
 
+// Fonte Archivo (pesos e larguras variáveis), servida pelo próprio site.
+import '@fontsource-variable/archivo/wdth.css'
+
 // Estilos globais, na ordem: variáveis, base, estrutura, componentes e páginas.
 import './styles/variaveis.css'
 import './styles/base.css'

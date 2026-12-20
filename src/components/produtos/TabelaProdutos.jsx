@@ -64,25 +64,27 @@ export default function TabelaProdutos({ produtos, nomeCategoriaDe, aoEditar, ao
                   </div>
                 </td>
                 <td>
-                  {/* Botões só com ícone: a tooltip (dica) explica a ação e o
-                      rotuloAcessivel dá o nome para leitores de tela. */}
+                  {/* O texto do botão é curto; o rotuloAcessivel diz ao leitor de tela
+                      qual produto será editado ou excluído. */}
                   <div className="tabela__acoes">
                     <Botao
                       variante="editar"
                       compacto
-                      icone="✏️"
                       dica="Editar produto"
                       rotuloAcessivel={`Editar ${produto.nome}`}
                       onClick={() => aoEditar(produto)}
-                    />
+                    >
+                      Editar
+                    </Botao>
                     <Botao
                       variante="perigo"
                       compacto
-                      icone="🗑️"
                       dica="Excluir produto"
                       rotuloAcessivel={`Excluir ${produto.nome}`}
                       onClick={() => aoExcluir(produto)}
-                    />
+                    >
+                      Excluir
+                    </Botao>
                   </div>
                 </td>
               </tr>

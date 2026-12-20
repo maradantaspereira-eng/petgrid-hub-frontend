@@ -70,7 +70,7 @@ export default function PaginaDetalhesProduto({ produtos, categorias, carregando
         <Alerta
           tipo="aviso"
           acoes={
-            <Botao icone="📦" onClick={() => navigate('/produtos')}>
+            <Botao onClick={() => navigate('/produtos')}>
               Ver lista de produtos
             </Botao>
           }
@@ -107,7 +107,7 @@ export default function PaginaDetalhesProduto({ produtos, categorias, carregando
 
   return (
     <div className="pagina pagina--estreita">
-      <Botao variante="fantasma" icone="←" onClick={() => navigate('/produtos')}>
+      <Botao variante="fantasma" onClick={() => navigate('/produtos')}>
         Voltar para a lista
       </Botao>
 
@@ -121,7 +121,6 @@ export default function PaginaDetalhesProduto({ produtos, categorias, carregando
         elemento="section"
         titulo={produto.nome}
         nivelTitulo={1}
-        variante={estoque.variante === 'alerta' || validade?.variante === 'perigo' ? 'alerta' : 'padrao'}
         extra={
           <>
             {validade && (
@@ -138,7 +137,6 @@ export default function PaginaDetalhesProduto({ produtos, categorias, carregando
           <>
             <Botao
               variante="editar"
-              icone="✏️"
               dica="Abre o formulário com os dados deste produto"
               onClick={() => navigate(`/produtos/${produto.id}/editar`)}
             >
@@ -146,7 +144,6 @@ export default function PaginaDetalhesProduto({ produtos, categorias, carregando
             </Botao>
             <Botao
               variante="perigo"
-              icone="🗑️"
               dica="Pede confirmação antes de excluir"
               onClick={() => setConfirmando(true)}
             >

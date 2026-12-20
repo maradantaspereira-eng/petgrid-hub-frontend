@@ -220,7 +220,7 @@ export default function FormularioProduto({
             valor={valores.nome}
             aoAlterar={alterar('nome')}
             erro={erros.nome}
-            placeholder="Ex.: Ração Premium Adultos 15kg"
+            placeholder="Ex.: Ração Gatos 10kg"
             maxLength={200}
           />
           <CampoFormulario
@@ -355,7 +355,7 @@ export default function FormularioProduto({
         <Botao variante="secundario" onClick={aoCancelar} desabilitado={salvando}>
           Cancelar
         </Botao>
-        <Botao tipo="submit" icone="💾" carregando={salvando} textoCarregando="Salvando...">
+        <Botao tipo="submit" carregando={salvando} textoCarregando="Salvando...">
           {textoSalvar}
         </Botao>
       </div>

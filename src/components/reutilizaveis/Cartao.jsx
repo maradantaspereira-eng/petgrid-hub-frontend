@@ -8,9 +8,9 @@
 // Props:
 //   titulo        texto do cabeçalho
 //   nivelTitulo   nível do título (2 = <h2>, 3 = <h3>...), para manter a hierarquia da página
-//   icone         emoji ou símbolo antes do título
+//   imagem        imagem opcional exibida no topo do cartão
 //   extra         conteúdo extra no cabeçalho (ex.: etiquetas de situação)
-//   variante      padrao | alerta | sucesso | perigo | info (cor da borda de destaque)
+//   variante      padrao (com contorno) | prateleira (produtos da lista) | numero (indicadores)
 //   acoes         botões exibidos no rodapé do cartão
 //   children      conteúdo principal
 //   elemento      tag HTML usada (article, section, div)
@@ -19,7 +19,7 @@
 export default function Cartao({
   titulo,
   nivelTitulo = 2,
-  icone,
+  imagem,
   extra,
   variante = 'padrao',
   acoes,
@@ -32,18 +32,11 @@ export default function Cartao({
 
   return (
     <Elemento className={`cartao cartao--${variante} ${className}`.trim()}>
+      {imagem && <div className="cartao__imagem">{imagem}</div>}
+
       {(titulo || extra) && (
         <header className="cartao__cabecalho">
-          {titulo && (
-            <Titulo className="cartao__titulo">
-              {icone && (
-                <span className="cartao__icone" aria-hidden="true">
-                  {icone}
-                </span>
-              )}
-              {titulo}
-            </Titulo>
-          )}
+          {titulo && <Titulo className="cartao__titulo">{titulo}</Titulo>}
           {extra && <div className="cartao__extra">{extra}</div>}
         </header>
       )}

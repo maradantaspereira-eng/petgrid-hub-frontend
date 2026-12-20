@@ -11,20 +11,17 @@ const LINKS = [
   {
     para: '/',
     rotulo: 'Painel',
-    icone: '📊',
     estaAtivo: (caminho) => caminho === '/',
   },
   {
     para: '/produtos',
     rotulo: 'Produtos',
-    icone: '📦',
     // Lista, detalhes e edição pertencem à seção "Produtos".
     estaAtivo: (caminho) => caminho.startsWith('/produtos') && caminho !== '/produtos/novo',
   },
   {
     para: '/produtos/novo',
     rotulo: 'Novo produto',
-    icone: '➕',
     estaAtivo: (caminho) => caminho === '/produtos/novo',
   },
 ]
@@ -33,7 +30,7 @@ export default function Menu() {
   // useLocation: lê a URL atual.
   // Por que foi escolhido: o menu precisa saber qual página está aberta para
   // destacá-la; o useLocation devolve o "pathname" (ex.: "/produtos/3").
-  // O que acontece na tela: o link da página aberta fica com fundo destacado
+  // O que acontece na tela: o link da página aberta vira uma etiqueta amarela
   // e recebe aria-current="page", anunciado pelos leitores de tela.
   const { pathname } = useLocation()
 
@@ -44,7 +41,7 @@ export default function Menu() {
     <header className="menu">
       <div className="menu__interno">
         <Link to="/" className="menu__marca" onClick={() => setAberto(false)}>
-          <span aria-hidden="true">🐾</span> PetGrid Hub
+          PetGrid Hub
         </Link>
 
         {/* Botão visível só em telas pequenas (ver layout.css). */}
@@ -55,7 +52,7 @@ export default function Menu() {
           aria-controls="menu-links"
           onClick={() => setAberto((valor) => !valor)}
         >
-          <span aria-hidden="true">{aberto ? '✕' : '☰'}</span> Menu
+          {aberto ? 'Fechar' : 'Menu'}
         </button>
 
         <nav aria-label="Navegação principal">
@@ -70,7 +67,7 @@ export default function Menu() {
                     aria-current={ativo ? 'page' : undefined}
                     onClick={() => setAberto(false)}
                   >
-                    <span aria-hidden="true">{link.icone}</span> {link.rotulo}
+                    {link.rotulo}
                   </Link>
                 </li>
               )

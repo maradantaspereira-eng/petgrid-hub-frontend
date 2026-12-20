@@ -44,7 +44,7 @@ export default function PaginaEditarProduto({ produtos, categorias, carregando, 
         <Alerta
           tipo="aviso"
           acoes={
-            <Botao icone="📦" onClick={() => navigate('/produtos')}>
+            <Botao onClick={() => navigate('/produtos')}>
               Ver lista de produtos
             </Botao>
           }

@@ -1,7 +1,8 @@
 // Componente CartaoProduto.
 //
-// Mostra um produto na visualização em cartões. É uma composição de três
-// componentes reutilizáveis: Cartao (a caixa), Etiqueta (situação) e Botao (ações).
+// Mostra um produto na visualização em cartões, como em uma gôndola de loja:
+// imagem, título, descrição e botões. É uma composição de Cartao, Etiqueta e
+// Botao (reutilizáveis) com Prateleira e NivelEstoque (específicos de produto).
 //
 // Props:
 //   produto     objeto do produto
@@ -12,67 +13,54 @@ import { Link } from 'react-router'
 import Botao from '../reutilizaveis/Botao'
 import Cartao from '../reutilizaveis/Cartao'
 import Etiqueta from '../reutilizaveis/Etiqueta'
+import NivelEstoque from './NivelEstoque'
+import Prateleira from './Prateleira'
 import { situacaoEstoque, situacaoValidade } from '../../utils/estoque'
-import { formatarData, formatarMoeda } from '../../utils/formatacao'
+import { formatarData } from '../../utils/formatacao'
+
+// Monta a descrição com os dados do cadastro: "Rações para cães. Marca Golden."
+function descrever(produto, categoria) {
+  const pet = produto.tipo_pet?.toLowerCase()
+  const publico = !pet || pet === 'todos' || pet === 'geral' ? 'todos os pets' : pet
+  const marca = produto.marca ? ` Marca ${produto.marca}.` : ''
+  return `${categoria} para ${publico}.${marca}`
+}
 
 export default function CartaoProduto({ produto, categoria, aoEditar, aoExcluir }) {
-  const estoque = situacaoEstoque(produto)
-  const validade = situacaoValidade(produto)
+  // Só o que exige ação vira aviso. Produto em ordem não recebe etiqueta.
+  const avisos = [situacaoValidade(produto), situacaoEstoque(produto)].filter(
+    (situacao) => situacao && situacao.variante !== 'ok',
+  )
 
   return (
     <Cartao
       className="cartao-produto"
-      variante={estoque.variante === 'alerta' || validade?.variante === 'perigo' ? 'alerta' : 'padrao'}
+      variante="prateleira"
+      imagem={<Prateleira produto={produto} categoria={categoria} />}
       // O título é um link para a página de detalhes (/produtos/:id).
       titulo={<Link to={`/produtos/${produto.id}`}>{produto.nome}</Link>}
       extra={
-        <>
-          {validade && (
-            <Etiqueta variante={validade.variante} dica={validade.dica}>
-              {validade.texto}
-            </Etiqueta>
-          )}
-          <Etiqueta variante={estoque.variante} dica={estoque.dica}>
-            {estoque.texto}
+        avisos.length > 0 &&
+        avisos.map((aviso) => (
+          <Etiqueta key={aviso.texto} variante={aviso.variante} dica={aviso.dica}>
+            {aviso.texto}
           </Etiqueta>
-        </>
+        ))
       }
       acoes={
         <>
-          <Botao variante="editar" icone="✏️" onClick={aoEditar}>
+          <Botao variante="editar" onClick={aoEditar}>
             Editar
           </Botao>
-          <Botao variante="perigo" icone="🗑️" onClick={aoExcluir}>
+          <Botao variante="perigo" onClick={aoExcluir}>
             Excluir
           </Botao>
         </>
       }
     >
-      <dl className="lista-dados">
-        <div>
-          <dt>Categoria</dt>
-          <dd>{categoria}</dd>
-        </div>
-        <div>
-          <dt>Marca</dt>
-          <dd>{produto.marca || '-'}</dd>
-        </div>
-        <div>
-          <dt>Pet</dt>
-          <dd>{produto.tipo_pet || 'Geral'}</dd>
-        </div>
-        <div>
-          <dt>Estoque</dt>
-          <dd>
-            {produto.estoque_atual} {produto.unidade_venda || 'UN'} (mín. {produto.estoque_minimo})
-          </dd>
-        </div>
-        <div>
-          <dt>Validade</dt>
-          <dd>{formatarData(produto.data_validade)}</dd>
-        </div>
-      </dl>
-      <p className="cartao-produto__preco">{formatarMoeda(produto.preco_venda)}</p>
+      <p className="cartao-produto__descricao">{descrever(produto, categoria)}</p>
+      <NivelEstoque produto={produto} />
+      {produto.data_validade && <p>Validade {formatarData(produto.data_validade)}</p>}
     </Cartao>
   )
 }

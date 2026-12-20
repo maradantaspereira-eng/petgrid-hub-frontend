@@ -95,7 +95,7 @@ export default function PaginaProdutos({ produtos, categorias, carregando, erro,
     <div className="pagina">
       <div className="titulo-com-acao">
         <h1 className="titulo-pagina">Produtos</h1>
-        <Botao icone="➕" onClick={() => navigate('/produtos/novo')}>
+        <Botao onClick={() => navigate('/produtos/novo')}>
           Novo produto
         </Botao>
       </div>
@@ -117,7 +117,7 @@ export default function PaginaProdutos({ produtos, categorias, carregando, erro,
           tipo="erro"
           titulo="Erro ao carregar dados"
           acoes={
-            <Botao variante="secundario" icone="🔄" onClick={aoTentarNovamente}>
+            <Botao variante="secundario" onClick={aoTentarNovamente}>
               Tentar novamente
             </Botao>
           }
@@ -159,7 +159,6 @@ export default function PaginaProdutos({ produtos, categorias, carregando, erro,
         <div className="barra-ferramentas__visualizacao" role="group" aria-label="Modo de visualização">
           <Botao
             variante="alternar"
-            icone="🗂️"
             ativo={modo === 'cartoes'}
             dica="Mostrar em cartões"
             onClick={() => setModo('cartoes')}
@@ -168,7 +167,6 @@ export default function PaginaProdutos({ produtos, categorias, carregando, erro,
           </Botao>
           <Botao
             variante="alternar"
-            icone="📋"
             ativo={modo === 'tabela'}
             dica="Mostrar em tabela"
             onClick={() => setModo('tabela')}
@@ -188,7 +186,7 @@ export default function PaginaProdutos({ produtos, categorias, carregando, erro,
               Mostrando <strong>{filtrados.length}</strong> de {produtos.length} produtos
             </p>
             {temFiltro && (
-              <Botao variante="fantasma" icone="✕" onClick={limparFiltros}>
+              <Botao variante="fantasma" onClick={limparFiltros}>
                 Limpar filtros
               </Botao>
             )}

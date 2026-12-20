@@ -1,34 +1,33 @@
 /* Variáveis de design (cores, espaços, bordas).
-   As cores vêm do styles.css da versão anterior. Algumas foram escurecidas
-   para atingir contraste mínimo de 4,5:1 (WCAG AA) com o texto branco ou com o
-   fundo claro; a nota ao lado de cada uma indica a cor original. */
+   A identidade vem da gôndola de loja: azul-escuro da prateleira e amarelo da
+   etiqueta de preço. Vermelho e laranja aparecem só em avisos. Todos os pares
+   de texto e fundo têm contraste mínimo de 4,5:1 (WCAG AA). */
 :root {
-  /* Azuis da identidade visual */
-  --cor-primaria: #2563b0;          /* botão principal (original) */
-  --cor-primaria-escura: #1a4d8f;   /* hover do botão principal (original) */
-  --cor-titulo: #1a56a8;            /* títulos (original) */
-  --cor-subtitulo: #3b6fae;         /* original #4a7fc1, escurecido para contraste */
+  /* Cores da identidade visual */
+  --cor-primaria: #24364d; /* mesma cor da prateleira */
+  --cor-primaria-escura: #16202c;
+  --cor-titulo: #16202c;
+  --cor-subtitulo: #475569;
   --cor-foco: #2e7dd6;              /* borda de foco (original) */
-  --cor-editar: #2f74b5;            /* original #3b82c4, escurecido para contraste */
-  --cor-editar-escura: #2a6aa6;     /* hover do editar (original) */
-  --cor-secundaria: #4f6f96;        /* original #7a9cc6, escurecido para contraste */
-  --cor-secundaria-escura: #3f5c80;
+  --cor-editar: #24364d;
+  --cor-editar-escura: #16202c;
+  --cor-secundaria: #4a5a6c;
+  --cor-secundaria-escura: #36434f;
 
-  /* Gradiente do cabeçalho da tabela: azul da bola ao verde do aquário.
-     O verde original (#7cb342) foi escurecido para o texto branco ficar legível. */
-  --gradiente-marca: linear-gradient(135deg, #0b5cb8 0%, #3d7a1c 100%);
+  /* Amarelo da etiqueta de preço: marca a página ativa e o valor principal. */
+  --cor-etiqueta: #ffd530;
 
   /* Texto e fundos */
-  --cor-texto: #1e293b;
+  --cor-texto: #16202c;
   --cor-texto-suave: #475569;
   --cor-texto-apoio: #5b6b80;       /* original #64748b, levemente escurecido */
-  --cor-rotulo: #334e6f;
+  --cor-rotulo: #36434f;
   --cor-fundo: #ffffff;
-  --cor-fundo-suave: #f8fbff;
-  --cor-fundo-destaque: #eef4fb;
-  --cor-fundo-alternar: #e2ecf5;
-  --cor-borda: #d0e2f2;
-  --cor-borda-campo: #8fa9c6;       /* original #c4d7eb, escurecido para o campo ser visível (3:1) */
+  --cor-fundo-suave: #f5f6f7;
+  --cor-fundo-destaque: #eceff2;
+  --cor-fundo-alternar: #dfe4e9;
+  --cor-borda: #c5cdd6;
+  --cor-borda-campo: #7b8896;
 
   /* Situações */
   --cor-sucesso: #15803d;
@@ -51,14 +50,71 @@
   --espaco-4: 16px;
   --espaco-5: 24px;
   --espaco-6: 32px;
-  --raio: 8px;
-  --raio-pequeno: 5px;
-  --sombra: 0 2px 5px rgba(0, 0, 0, 0.04);
-  --sombra-elevada: 0 4px 12px rgba(26, 86, 168, 0.12);
+  --espaco-7: 48px;
+  --espaco-8: 64px;
+
+  /* Margem lateral da página e recuo interno dos cartões (crescem com a tela) */
+  --margem-pagina: 16px;
+  --recuo-cartao: 16px;
+  --raio: 0;
+  --raio-pequeno: 0;
+  --sombra: none;
+  --sombra-elevada: none;
 
   /* Área mínima de toque recomendada */
-  --alvo-toque: 44px;
+  --alvo-toque: 48px;
 
   /* Largura máxima do conteúdo */
-  --largura-maxima: 1200px;
+  --largura-maxima: 1328px; /* 1232 px de conteúdo e 48 px de margem em cada lado */
+
+  /* Tipografia. Uma família só: Archivo no corpo e Archivo condensada nos
+     números e na marca. Nenhum texto fica abaixo de 16 px.
+     Cada tamanho tem sua entrelinha, sempre múltipla de 4 px: perto de 1,5 no
+     corpo e mais fechada nos títulos. Em rem, para respeitar o zoom de texto. */
+  --fonte: 'Archivo Variable', Arial, sans-serif;
+  --condensada: 75%;
+
+  --texto-pequeno: 1rem;       /* 16 px: apoio, tabela, etiquetas */
+  --linha-pequeno: 1.5rem;     /* 24 px */
+  --texto-base: 1.125rem;      /* 18 px: corpo, campos e botões */
+  --linha-base: 1.75rem;       /* 28 px */
+  --texto-cartao: 1.375rem;    /* 22 px: nome do produto */
+  --linha-cartao: 1.75rem;     /* 28 px */
+  --texto-secao: 1.625rem;     /* 26 px */
+  --linha-secao: 2rem;         /* 32 px */
+  --texto-pagina: 2rem;        /* 32 px */
+  --linha-pagina: 2.5rem;      /* 40 px */
+  --texto-numero: 3.5rem;      /* 56 px: indicadores */
+  --linha-numero: 3.5rem;
+  --texto-abertura: 3.5rem;
+  --linha-abertura: 3.5rem;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --margem-pagina: 32px;
+    --texto-secao: 1.75rem;    /* 28 px */
+    --linha-secao: 2.25rem;    /* 36 px */
+    --texto-pagina: 2.5rem;    /* 40 px */
+    --linha-pagina: 3rem;      /* 48 px */
+  }
+}
+
+/* Computador */
+@media (min-width: 1024px) {
+  :root {
+    --margem-pagina: 48px;
+    --recuo-cartao: 24px;
+    --texto-abertura: 4.5rem;  /* 72 px */
+    --linha-abertura: 4.5rem;
+  }
+}
+
+/* Computador largo */
+@media (min-width: 1200px) {
+  :root {
+    --texto-abertura: 5.5rem;  /* 88 px */
+    --linha-abertura: 5.5rem;
+  }
 }

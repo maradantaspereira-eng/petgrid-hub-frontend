@@ -110,7 +110,6 @@ export default function ModalConfirmacao({
           </Botao>
           <Botao
             variante="perigo"
-            icone="🗑️"
             onClick={aoConfirmar}
             carregando={processando}
             textoCarregando="Excluindo..."

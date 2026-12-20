@@ -21,7 +21,7 @@ export default function PaginaNaoEncontrada() {
 
   return (
     <div className="pagina pagina--estreita pagina-404">
-      <Cartao elemento="section" variante="info">
+      <Cartao elemento="section">
         <p className="pagina-404__codigo" aria-hidden="true">
           404
         </p>
@@ -30,13 +30,13 @@ export default function PaginaNaoEncontrada() {
           O endereço <code className="pagina-404__endereco">{location.pathname}</code> não existe neste sistema.
         </p>
         <div className="pagina-404__acoes">
-          <Botao icone="📊" onClick={() => navigate('/')}>
+          <Botao onClick={() => navigate('/')}>
             Ir para o painel
           </Botao>
-          <Botao variante="secundario" icone="📦" onClick={() => navigate('/produtos')}>
+          <Botao variante="secundario" onClick={() => navigate('/produtos')}>
             Ver produtos
           </Botao>
-          <Botao variante="fantasma" icone="←" onClick={() => navigate(-1)}>
+          <Botao variante="fantasma" onClick={() => navigate(-1)}>
             Voltar
           </Botao>
         </div>

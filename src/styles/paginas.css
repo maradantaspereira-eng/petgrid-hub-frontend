@@ -4,7 +4,12 @@
 .pagina {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-5);
+  gap: var(--espaco-6);
+}
+
+/* O painel tem seções independentes, por isso respira mais. */
+.pagina--painel {
+  gap: var(--espaco-7);
 }
 
 /* Páginas de formulário e detalhes: largura menor, mais confortável de ler. */
@@ -17,6 +22,7 @@
 /* Botão solto na página (ex.: "Voltar para a lista") fica à esquerda, sem esticar. */
 .pagina > .botao {
   align-self: flex-start;
+  padding-inline: 0;
 }
 
 /* O Alerta já tem margem inferior; dentro de .pagina o gap cuida do espaço. */
@@ -25,7 +31,8 @@
 }
 
 .titulo-pagina {
-  font-size: 1.6rem;
+  font-size: var(--texto-pagina);
+  line-height: var(--linha-pagina);
 }
 
 .subtitulo-pagina {
@@ -35,8 +42,9 @@
 }
 
 .titulo-secao {
-  font-size: 1.3rem;
-  margin-bottom: var(--espaco-4);
+  font-size: var(--texto-secao);
+  line-height: var(--linha-secao);
+  margin-bottom: var(--espaco-5);
 }
 
 /* Título com botão ao lado; no celular, o botão desce para a linha de baixo. */
@@ -53,74 +61,70 @@
 }
 
 /* ---------- Painel ---------- */
+
+/* Abertura: nome à esquerda e os animais apoiados na mesma prateleira dos produtos. */
 .destaque {
-  text-align: center;
+  border-bottom: 14px solid var(--cor-primaria);
+}
+
+.destaque__texto h1 {
+  font-stretch: var(--condensada);
+  font-size: var(--texto-abertura);
+  line-height: var(--linha-abertura);
+}
+
+.destaque__texto p {
+  max-width: 26ch;
+  text-wrap: balance;
+  margin-top: var(--espaco-4);
+  font-size: var(--texto-cartao);
+  line-height: var(--linha-cartao);
+  color: var(--cor-subtitulo);
 }
 
 .destaque__imagem {
   width: 100%;
-  max-width: 720px;
-  margin: 0 auto var(--espaco-4);
+  margin-top: var(--espaco-5);
 }
 
-.destaque__texto h1 {
-  font-size: 1.75rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.grade-indicadores {
+  gap: var(--espaco-6);
 }
 
-.destaque__texto p {
-  margin-top: var(--espaco-1);
-  color: var(--cor-subtitulo);
+.indicador {
+  gap: var(--espaco-2);
 }
 
 .indicador .cartao__titulo {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  color: var(--cor-texto-apoio);
+  font-size: var(--texto-base);
+  line-height: var(--linha-base);
+  font-weight: 600;
 }
 
 .indicador__valor {
-  font-size: 1.6rem;
+  width: fit-content;
+  font-stretch: var(--condensada);
+  font-size: var(--texto-numero);
+  line-height: var(--linha-numero);
   font-weight: 700;
   color: var(--cor-titulo);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
 }
 
-/* Com 5 colunas, os cartões ficam mais estreitos: fonte e espaçamento menores
-   para o valor em reais caber em uma linha. */
-@media (min-width: 1200px) {
-  .indicador {
-    padding: var(--espaco-4);
-  }
-
-  .indicador__valor {
-    font-size: 1.4rem;
-    white-space: nowrap;
-  }
-}
-
-.cartao--alerta .indicador__valor {
-  color: var(--cor-alerta);
-}
-
-.cartao--sucesso .indicador__valor {
-  color: var(--cor-sucesso);
-}
-
-.cartao--perigo .indicador__valor {
-  color: var(--cor-perigo);
-}
-
-.cartao--info .indicador__valor {
-  color: var(--cor-info);
+/* O valor em dinheiro usa a etiqueta de preço da gôndola. */
+.indicador__valor--etiqueta {
+  margin: 0;
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--cor-etiqueta);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  white-space: nowrap;
 }
 
 .indicador__detalhe {
-  margin-top: var(--espaco-1);
-  font-size: 0.875rem;
+  text-wrap: balance;
+  margin-top: var(--espaco-2);
+  font-size: var(--texto-pequeno);
+  line-height: var(--linha-pequeno);
   color: var(--cor-texto-apoio);
 }
 
@@ -128,21 +132,16 @@
 .indicador__link {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-1);
   min-height: var(--alvo-toque);
-  margin-top: var(--espaco-1);
   font-weight: 600;
-  text-decoration: none;
-}
-
-.indicador__link:hover {
-  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: var(--espaco-1);
 }
 
 .secao-alertas {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-4);
+  gap: var(--espaco-5);
 }
 
 .secao-alertas > .alerta {
@@ -151,31 +150,22 @@
 
 .lista-alertas {
   list-style: none;
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
-  overflow: hidden;
+  border-top: 1px solid var(--cor-borda);
 }
 
 .lista-alertas__item {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-2);
-  padding: var(--espaco-3) var(--espaco-4);
-  border-bottom: 1px solid var(--cor-fundo-alternar);
-}
-
-.lista-alertas__item:last-child {
-  border-bottom: none;
-}
-
-.lista-alertas__item:hover {
-  background: var(--cor-fundo-destaque);
+  padding: var(--espaco-4) 0;
+  border-bottom: 1px solid var(--cor-borda);
 }
 
 .lista-alertas__item small {
   display: block;
   color: var(--cor-texto-apoio);
-  font-size: 0.875rem;
+  font-size: var(--texto-pequeno);
+  line-height: var(--linha-pequeno);
 }
 
 .lista-alertas__nome {
@@ -194,8 +184,15 @@
     justify-content: flex-end;
   }
 
-  .destaque__texto h1 {
-    font-size: 2rem;
+  .destaque {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: var(--espaco-5);
+  }
+
+  .destaque__imagem {
+    margin-top: 0;
   }
 }
 
@@ -203,26 +200,21 @@
 .barra-ferramentas {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-4);
-  padding: var(--espaco-4);
-  background: var(--cor-fundo-suave);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
+  gap: var(--espaco-5);
 }
 
 .barra-ferramentas__filtros {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--espaco-3);
+  gap: var(--espaco-4);
 }
 
 .barra-ferramentas__visualizacao {
   display: flex;
-  gap: var(--espaco-1);
+  gap: 0;
   align-self: flex-start;
-  padding: var(--espaco-1);
-  background: var(--cor-fundo-alternar);
-  border-radius: var(--raio-pequeno);
+  padding: 0;
+  box-shadow: inset 0 0 0 1px var(--cor-borda-campo);
 }
 
 /* Tablet: busca na linha de cima, os dois filtros lado a lado embaixo. */
@@ -239,20 +231,23 @@
 /* Computador: busca e filtros na mesma linha. */
 @media (min-width: 1024px) {
   .barra-ferramentas__filtros {
-    grid-template-columns: 2fr 1fr 1fr;
+    flex: 1;
+    grid-template-columns: 1.4fr 1fr 1fr;
   }
 
   .barra-ferramentas__filtros > .campo:first-child {
     grid-column: auto;
   }
+}
 
+/* Computador largo: Cartões e Tabela também cabem, na linha de base dos campos. */
+@media (min-width: 1200px) {
   .barra-ferramentas {
     flex-direction: row;
-    align-items: flex-end;
   }
 
-  .barra-ferramentas__filtros {
-    flex: 1;
+  .barra-ferramentas__visualizacao {
+    align-self: flex-end;
   }
 }
 
@@ -262,20 +257,34 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-2);
-  min-height: var(--alvo-toque);
-  margin-bottom: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
   color: var(--cor-texto-suave);
 }
 
-/* Cartão de produto */
-.cartao-produto {
-  background: var(--cor-fundo-suave);
-  transition: transform 0.2s, box-shadow 0.2s;
+/* Cartão de produto: gôndola de loja.
+   Sem espaço entre as colunas, as prateleiras de uma linha se unem em uma só. */
+.grade-produtos {
+  column-gap: 0;
+  row-gap: 0;
 }
 
-.cartao-produto:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--sombra-elevada);
+/* subgrid: título, dados e botões começam na mesma altura nos cartões vizinhos. */
+.cartao-produto {
+  display: grid;
+  grid-row: span 4;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  row-gap: var(--espaco-4);
+  padding-bottom: var(--espaco-7);
+}
+
+.cartao-produto > :not(.cartao__imagem) {
+  margin-inline: var(--recuo-cartao);
+}
+
+.cartao-produto .cartao__cabecalho {
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .cartao-produto .cartao__titulo a {
@@ -284,15 +293,142 @@
 }
 
 .cartao-produto .cartao__titulo a:hover {
-  color: var(--cor-titulo);
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
-.cartao-produto__preco {
-  margin-top: var(--espaco-3);
-  font-size: 1.3rem;
+.cartao-produto .cartao__extra {
+  gap: var(--espaco-1) var(--espaco-3);
+}
+
+.cartao-produto .cartao__acoes {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.tabela .botao,
+.cartao-produto .botao {
+  border-color: var(--cor-texto);
+  border-radius: 0;
+  background: none;
+  color: var(--cor-texto);
+}
+
+.tabela .botao:hover,
+.cartao-produto .botao:hover {
+  background: var(--cor-texto);
+  color: #ffffff;
+}
+
+.tabela .botao--perigo,
+.cartao-produto .botao--perigo {
+  border-color: transparent;
+  color: var(--cor-perigo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tabela .botao--perigo:hover,
+.cartao-produto .botao--perigo:hover {
+  background: var(--cor-perigo);
+}
+
+.cartao-produto__descricao {
+  color: var(--cor-texto-suave);
+  text-wrap: balance;
+}
+
+/* Produto apoiado na prateleira */
+.prateleira__produto {
+  display: block;
+  width: 240px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+/* Vencido perde a cor; esgotado deixa só a marca do lugar vazio. */
+.prateleira--vencido .prateleira__produto {
+  filter: grayscale(1) contrast(0.8);
+}
+
+.prateleira--esgotado .prateleira__produto {
+  opacity: 0.16;
+}
+
+.prateleira__borda {
+  display: flex;
+  height: 76px;
+  padding-inline: var(--recuo-cartao);
+  background: linear-gradient(var(--cor-primaria) 0 14px, transparent 14px);
+}
+
+/* Etiqueta de preço presa na borda da prateleira */
+.etiqueta-preco {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+  height: 72px;
+  margin-top: 4px;
+  padding: 0 var(--espaco-4);
+  background: var(--cor-etiqueta);
+  color: var(--cor-texto);
+  font-stretch: var(--condensada);
+  min-width: 0;
+}
+
+.etiqueta-preco__valor {
+  display: flex;
+  align-items: flex-start;
+  font-size: 3rem;
   font-weight: 700;
-  color: var(--cor-titulo);
+  line-height: 3rem;
+  flex-shrink: 0;
+}
+
+.etiqueta-preco__valor small {
+  margin: 4px 2px 0;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+}
+
+.codigo-barras {
+  display: block;
+  width: 116px;
+  height: 56px;
+  min-width: 0;
+}
+
+/* Nível do estoque, com um traço na altura do mínimo */
+.nivel-estoque {
+  margin-top: var(--espaco-4);
+}
+
+.nivel-estoque__linha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--espaco-3);
+}
+
+.nivel-estoque__trilho {
+  position: relative;
+  height: 8px;
+  margin: var(--espaco-2) 0 var(--espaco-3);
+  background: #d9e0e8;
+}
+
+.nivel-estoque__cheio {
+  height: 100%;
+  background: var(--cor-primaria);
+}
+
+.nivel-estoque__minimo {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 16px;
+  background: var(--cor-texto);
 }
 
 /* Lista de dados (rótulo e valor) usada no cartão e nos detalhes. */
@@ -300,7 +436,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--espaco-1);
-  font-size: 0.95rem;
+  font-size: var(--texto-pequeno);
+  line-height: var(--linha-pequeno);
   color: var(--cor-texto-suave);
 }
 
@@ -327,19 +464,20 @@
 .lista-dados--detalhes {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--espaco-3);
+  gap: var(--espaco-4);
 }
 
 .lista-dados--detalhes > div {
   flex-direction: column;
   gap: 0;
-  padding: var(--espaco-2) var(--espaco-3);
+  padding: var(--espaco-3) var(--espaco-4);
   background: var(--cor-fundo-suave);
   border-radius: var(--raio-pequeno);
 }
 
 .lista-dados--detalhes dt {
-  font-size: 0.85rem;
+  font-size: var(--texto-pequeno);
+  line-height: var(--linha-pequeno);
   font-weight: 600;
   color: var(--cor-texto-apoio);
 }
@@ -351,6 +489,8 @@
 .lista-dados--detalhes dd {
   font-weight: 600;
   color: var(--cor-texto);
+  font-size: var(--texto-base);
+  line-height: var(--linha-base);
 }
 
 @media (min-width: 768px) {
@@ -367,7 +507,8 @@
 
 /* Na página de detalhes o título do cartão é o <h1> da página. */
 .pagina--estreita .cartao h1.cartao__titulo {
-  font-size: 1.5rem;
+  font-size: var(--texto-secao);
+  line-height: var(--linha-secao);
   color: var(--cor-titulo);
 }
 
@@ -383,28 +524,29 @@
 
 .tabela {
   width: 100%;
-  min-width: 860px;
+  min-width: 1040px;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.95rem;
+  font-size: var(--texto-pequeno);
+  line-height: var(--linha-pequeno);
+  font-variant-numeric: tabular-nums;
 }
 
 .tabela thead {
-  background: var(--gradiente-marca);
+  background: var(--cor-primaria);
   color: #ffffff;
 }
 
 .tabela th {
-  padding: var(--espaco-3);
+  padding: var(--espaco-4);
   text-align: left;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: var(--texto-pequeno);
+  line-height: var(--linha-pequeno);
   white-space: nowrap;
 }
 
 .tabela td {
-  padding: var(--espaco-2) var(--espaco-3);
+  padding: var(--espaco-3) var(--espaco-4);
   border-bottom: 1px solid var(--cor-fundo-alternar);
   vertical-align: middle;
 }
@@ -421,10 +563,13 @@
 .tabela__nome {
   font-weight: 700;
   color: var(--cor-texto);
+  font-size: var(--texto-base);
+  line-height: var(--linha-pequeno);
 }
 
 .tabela__marca {
   display: block;
+  font-size: var(--texto-pequeno);
   color: var(--cor-texto-apoio);
 }
 
@@ -437,7 +582,7 @@
 .formulario {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-5);
+  gap: var(--espaco-7);
 }
 
 .formulario > .alerta {
@@ -446,7 +591,8 @@
 
 .formulario__nota {
   color: var(--cor-texto-apoio);
-  font-size: 0.9rem;
+  font-size: var(--texto-pequeno);
+  line-height: var(--linha-pequeno);
 }
 
 .formulario__grupo {
@@ -456,10 +602,11 @@
 
 .formulario__grupo legend {
   width: 100%;
-  margin-bottom: var(--espaco-3);
-  padding-bottom: var(--espaco-2);
+  margin-bottom: var(--espaco-5);
+  padding-bottom: var(--espaco-3);
   border-bottom: 1px solid var(--cor-borda);
-  font-size: 1.1rem;
+  font-size: var(--texto-cartao);
+  line-height: var(--linha-cartao);
   font-weight: 700;
   color: var(--cor-titulo);
 }
@@ -467,7 +614,7 @@
 .formulario__acoes {
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--espaco-2);
+  gap: var(--espaco-3);
 }
 
 /* No celular, os botões do formulário ocupam toda a largura. */
@@ -487,22 +634,19 @@
 }
 
 /* ---------- Página 404 ---------- */
-.pagina-404 {
-  text-align: center;
-}
 
 .pagina-404__codigo {
-  font-size: 4rem;
-  font-weight: 800;
-  line-height: 1;
-  background: var(--gradiente-marca);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  width: fit-content;
+  padding: var(--espaco-1) var(--espaco-4);
+  background: var(--cor-etiqueta);
+  font-stretch: var(--condensada);
+  font-size: var(--texto-numero);
+  line-height: var(--linha-numero);
+  font-weight: 700;
 }
 
 .pagina-404 .titulo-pagina {
-  margin: var(--espaco-2) 0 var(--espaco-3);
+  margin: var(--espaco-5) 0 var(--espaco-3);
 }
 
 .pagina-404__endereco {
@@ -515,7 +659,6 @@
 .pagina-404__acoes {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--espaco-2);
-  margin-top: var(--espaco-5);
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-6);
 }

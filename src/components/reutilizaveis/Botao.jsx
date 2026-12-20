@@ -9,9 +9,8 @@
 //   variante           primario | secundario | perigo | editar | alternar | fantasma
 //   tipo               button | submit (atributo type do HTML)
 //   onClick            função chamada no clique
-//   icone              emoji ou símbolo exibido antes do texto
 //   dica               texto da tooltip exibida ao passar o mouse ou focar pelo teclado
-//   rotuloAcessivel    nome lido por leitores de tela (obrigatório em botões só com ícone)
+//   rotuloAcessivel    nome completo lido por leitores de tela (ex.: "Editar Coleira")
 //   ativo              true/false para botões de alternância (aria-pressed)
 //   carregando         mostra um indicador girando e bloqueia novos cliques
 //   textoCarregando    texto exibido enquanto carrega (ex.: "Salvando...")
@@ -27,7 +26,6 @@ export default function Botao({
   variante = 'primario',
   tipo = 'button',
   onClick,
-  icone,
   dica,
   rotuloAcessivel,
   ativo,
@@ -65,15 +63,7 @@ export default function Botao({
       aria-busy={carregando || undefined}
       aria-describedby={dica ? idDica : undefined}
     >
-      {carregando ? (
-        <span className="botao__spinner" aria-hidden="true" />
-      ) : (
-        icone && (
-          <span className="botao__icone" aria-hidden="true">
-            {icone}
-          </span>
-        )
-      )}
+      {carregando && <span className="botao__spinner" aria-hidden="true" />}
       {(children || (carregando && textoCarregando)) && (
         <span>{carregando && textoCarregando ? textoCarregando : children}</span>
       )}

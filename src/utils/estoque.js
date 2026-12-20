@@ -2,6 +2,7 @@
 // São as mesmas regras do backend (model/produto.py), para que a tela mostre
 // o mesmo resultado com dados simulados ou com a API.
 import { hojeISO, somarDias, diasAte } from './datas'
+import { pluralizar } from './formatacao'
 
 // Quantidade de dias usada para considerar um produto "a vencer".
 export const DIAS_ALERTA_VALIDADE = 30
@@ -65,12 +66,12 @@ export function situacaoValidade(produto) {
     return {
       texto: 'Vencido',
       variante: 'perigo',
-      dica: `Venceu há ${Math.abs(dias)} dia(s). Retire o produto da venda.`,
+      dica: `Venceu há ${pluralizar(Math.abs(dias), 'dia', 'dias')}. Retire o produto da venda.`,
     }
   }
   if (status === 'a_vencer') {
     return {
-      texto: dias === 0 ? 'Vence hoje' : `Vence em ${dias} dia(s)`,
+      texto: dias === 0 ? 'Vence hoje' : `Vence em ${pluralizar(dias, 'dia', 'dias')}`,
       variante: 'alerta',
       dica: `Validade nos próximos ${DIAS_ALERTA_VALIDADE} dias.`,
     }

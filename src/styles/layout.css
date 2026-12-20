@@ -13,15 +13,17 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--cor-fundo);
-  border-bottom: 1px solid var(--cor-borda);
-  box-shadow: var(--sombra);
+  background: var(--cor-primaria);
+}
+
+.menu :focus-visible {
+  outline-color: var(--cor-etiqueta);
 }
 
 .menu__interno {
   max-width: var(--largura-maxima);
   margin: 0 auto;
-  padding: var(--espaco-2) var(--espaco-4);
+  padding: var(--espaco-3) var(--margem-pagina);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -32,27 +34,27 @@
 .menu__marca {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-2);
   min-height: var(--alvo-toque);
-  font-size: 1.25rem;
+  font-stretch: var(--condensada);
+  font-size: 1.75rem;
+  line-height: 2rem;
   font-weight: 700;
-  color: var(--cor-titulo);
+  color: #ffffff;
   text-decoration: none;
-  letter-spacing: 0.5px;
+}
+
+.menu__marca:hover {
+  color: #ffffff;
 }
 
 /* Botão "Menu": só aparece no celular. */
 .menu__alternar {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espaco-2);
   min-height: var(--alvo-toque);
   min-width: var(--alvo-toque);
-  padding: 0 var(--espaco-3);
-  border: 1px solid var(--cor-borda-campo);
-  border-radius: var(--raio-pequeno);
-  background: var(--cor-fundo);
-  color: var(--cor-titulo);
+  padding: 0 var(--espaco-4);
+  border: 1px solid #ffffff;
+  background: none;
+  color: #ffffff;
   font-weight: 600;
   cursor: pointer;
 }
@@ -77,26 +79,24 @@
 .menu__link {
   display: flex;
   align-items: center;
-  gap: var(--espaco-2);
   min-height: var(--alvo-toque);
-  padding: 0 var(--espaco-3);
-  border-radius: var(--raio-pequeno);
-  color: var(--cor-texto-suave);
+  padding: 0 var(--espaco-5);
+  color: #ffffff;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
 }
 
 .menu__link:hover {
-  background: var(--cor-fundo-destaque);
-  color: var(--cor-titulo);
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Página aberta: destaque definido pelo useLocation no Menu.jsx. */
-.menu__link--ativo {
-  background: var(--cor-fundo-alternar);
-  color: var(--cor-titulo);
-  box-shadow: inset 0 -3px 0 var(--cor-primaria);
+.menu__link--ativo,
+.menu__link--ativo:hover {
+  background: var(--cor-etiqueta);
+  color: var(--cor-texto);
 }
 
 /* ---------- Conteúdo e rodapé ---------- */
@@ -105,7 +105,7 @@
   width: 100%;
   max-width: var(--largura-maxima);
   margin: 0 auto;
-  padding: var(--espaco-5) var(--espaco-4) var(--espaco-6);
+  padding: var(--espaco-6) var(--margem-pagina) var(--espaco-8);
 }
 
 .conteudo:focus {
@@ -116,35 +116,17 @@
   border-top: 1px solid var(--cor-borda);
   background: var(--cor-fundo-suave);
   color: var(--cor-texto-suave);
-  font-size: 0.9rem;
+  font-size: var(--texto-pequeno);
+  line-height: var(--linha-pequeno);
 }
 
 .rodape__interno {
   max-width: var(--largura-maxima);
   margin: 0 auto;
-  padding: var(--espaco-4);
+  padding: var(--espaco-5) var(--margem-pagina);
   display: flex;
   flex-direction: column;
   gap: var(--espaco-1);
-}
-
-.rodape__modo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espaco-2);
-  overflow-wrap: anywhere;
-}
-
-.rodape__ponto {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--cor-alerta);
-  flex-shrink: 0;
-}
-
-.rodape__ponto--api {
-  background: var(--cor-sucesso);
 }
 
 /* ---------- Grades responsivas ---------- */
@@ -154,15 +136,14 @@
 .grade-produtos,
 .grade-formulario {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--espaco-4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espaco-5);
 }
 
 /* Tablet: a partir de 768 px, 2 colunas. */
 @media (min-width: 768px) {
   .menu__interno {
     flex-wrap: nowrap;
-    padding: var(--espaco-2) var(--espaco-5);
   }
 
   .menu__alternar {
@@ -181,19 +162,13 @@
   }
 
   .conteudo {
-    padding: var(--espaco-6) var(--espaco-5);
-  }
-
-  .rodape__interno {
-    flex-direction: row;
-    justify-content: space-between;
-    padding: var(--espaco-4) var(--espaco-5);
+    padding-top: var(--espaco-7);
   }
 
   .grade-indicadores,
   .grade-produtos,
   .grade-formulario {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -201,16 +176,16 @@
 @media (min-width: 1024px) {
   .grade-produtos,
   .grade-formulario {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .grade-indicadores {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1200px) {
   .grade-indicadores {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
