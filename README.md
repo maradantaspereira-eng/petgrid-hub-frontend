@@ -84,7 +84,8 @@ O `:id` é o código do produto. Exemplo: `/produtos/3` abre o produto 3. Se o c
 | React Router | 8.5.5 (pacote `react-router`) | Navegação entre páginas e hooks de rota |
 | Vite | 8.4.4 | Servidor de desenvolvimento e build de produção |
 | @vitejs/plugin-react | 6.3.1 | Suporte a JSX e atualização instantânea no Vite |
-| CSS próprio | - | Estilos com as cores da versão anterior, sem framework |
+| Archivo (`@fontsource-variable/archivo`) | 5.3.1 | Fonte do site, instalada com o projeto (licença aberta OFL) |
+| CSS próprio | - | Estilos próprios, inspirados na gôndola de loja, sem framework |
 
 > O React Router 8 exige Node.js 22.22.0 ou superior. Por isso essa é a versão mínima do projeto.
 
@@ -191,11 +192,12 @@ Resultado esperado:
 
 ```
 vite v8.4.4 building client environment for production...
-✓ 123 modules transformed.
+✓ 144 modules transformed.
 dist/index.html                   0.82 kB
+dist/assets/archivo-latin-wdth-normal-[hash].woff2      90.10 kB
 dist/assets/pet-[hash].webp      94.68 kB
-dist/assets/index-[hash].css     19.14 kB
-dist/assets/index-[hash].js     291.44 kB
+dist/assets/index-[hash].css     22.60 kB
+dist/assets/index-[hash].js     306.18 kB
 ✓ built in ...ms
 ```
 
@@ -206,6 +208,7 @@ dist/assets/index-[hash].js     291.44 kB
 | `dist/index.html` | Página de entrada, já apontando para os arquivos finais |
 | `dist/assets/index-[hash].js` | Todo o JavaScript da aplicação, reduzido (minificado) |
 | `dist/assets/index-[hash].css` | Todo o CSS, reduzido |
+| `dist/assets/archivo-*.woff2` | Fonte Archivo. O navegador baixa só o arquivo de que precisa |
 | `dist/assets/pet-[hash].webp` | Imagem do painel |
 | `dist/dados/` | Os arquivos JSON, copiados da pasta `public` |
 | `dist/favicon.png` | Ícone da aba do navegador |
@@ -320,7 +323,7 @@ Pare o `npm run dev` com `Ctrl + C` e execute de novo:
 npm run dev
 ```
 
-O rodapé da página passa a mostrar `Dados da API: http://127.0.0.1:5001`.
+Para confirmar, abra a aba Rede (Network) das ferramentas do navegador: as requisições passam a ir para `http://127.0.0.1:5001`.
 
 > O Vite grava o valor das variáveis no build. Se mudar o `.env`, repita o `npm run build`.
 
@@ -353,6 +356,7 @@ petgrid-hub-frontend/
 │   └── favicon.png           # ícone da aba
 ├── src/
 │   ├── assets/
+│   │   ├── produtos/         # 16 desenhos SVG (15 produtos e uma caixa genérica)
 │   │   └── pet.webp          # imagem do painel (reduzida de 1,99 MB para 95 KB)
 │   ├── components/
 │   │   ├── reutilizaveis/    # os 4 componentes reutilizáveis
@@ -370,7 +374,10 @@ petgrid-hub-frontend/
 │   │   │   └── ModalConfirmacao.jsx
 │   │   └── produtos/         # componentes específicos de produto
 │   │       ├── CartaoProduto.jsx
+│   │       ├── EtiquetaPreco.jsx
 │   │       ├── FormularioProduto.jsx
+│   │       ├── NivelEstoque.jsx
+│   │       ├── Prateleira.jsx
 │   │       └── TabelaProdutos.jsx
 │   ├── hooks/
 │   │   ├── useProdutos.js    # estado dos dados e funções de alteração
@@ -391,6 +398,7 @@ petgrid-hub-frontend/
 │   │   ├── componentes.css   # estilos dos componentes
 │   │   └── paginas.css       # estilos de cada página
 │   ├── utils/
+│   │   ├── codigoBarras.js   # validação e desenho do código EAN-13
 │   │   ├── datas.js          # conversão e cálculo de datas
 │   │   ├── estoque.js        # regras de estoque, validade e filtros
 │   │   └── formatacao.js     # moeda, data e percentual no padrão brasileiro
@@ -431,7 +439,7 @@ Os quatro componentes ficam em `src/components/reutilizaveis/`. Cada um é usado
 
 ### 1. `Botao`
 
-Botão padrão do sistema, com variantes de cor, ícone, tooltip e estado de carregamento.
+Botão padrão do sistema, com variantes de cor, tooltip e estado de carregamento.
 
 | Prop | Função |
 |---|---|
@@ -439,9 +447,8 @@ Botão padrão do sistema, com variantes de cor, ícone, tooltip e estado de car
 | `variante` | `primario`, `secundario`, `perigo`, `editar`, `alternar` ou `fantasma` |
 | `tipo` | `button` ou `submit` |
 | `onClick` | Função chamada no clique |
-| `icone` | Emoji exibido antes do texto |
 | `dica` | Texto da tooltip |
-| `rotuloAcessivel` | Nome lido pelo leitor de tela, para botões só com ícone |
+| `rotuloAcessivel` | Nome completo lido pelo leitor de tela, como "Editar Coleira" |
 | `ativo` | Estado do botão de alternância (`aria-pressed`) |
 | `carregando` e `textoCarregando` | Mostram um indicador girando e um texto como "Salvando..." |
 | `desabilitado`, `compacto`, `larguraTotal` | Bloqueio, versão menor e largura total |
@@ -452,7 +459,7 @@ Onde aparece:
 |---|---|
 | `FormularioProduto.jsx` | Salvar (`submit`, com "Salvando...") e Cancelar |
 | `CartaoProduto.jsx` | Editar e Excluir |
-| `TabelaProdutos.jsx` | Editar e Excluir compactos, só com ícone e tooltip |
+| `TabelaProdutos.jsx` | Editar e Excluir compactos, com tooltip |
 | `PaginaProdutos.jsx` | Novo produto, alternar Cartões e Tabela, Limpar filtros, Tentar novamente |
 | `PaginaDetalhesProduto.jsx` | Voltar, Editar e Excluir com tooltip |
 | `ModalConfirmacao.jsx` | Cancelar e Excluir (com "Excluindo...") |
@@ -466,10 +473,10 @@ Caixa com cabeçalho, conteúdo e rodapé. Usa composição: o conteúdo vem em 
 |---|---|
 | `children` | Conteúdo principal |
 | `titulo` e `nivelTitulo` | Título e nível do título (`h1`, `h2`, `h3`) |
-| `icone` | Emoji antes do título |
+| `imagem` | Imagem opcional no topo do cartão |
 | `extra` | Conteúdo extra no cabeçalho, como etiquetas |
 | `acoes` | Botões do rodapé |
-| `variante` | `padrao`, `alerta`, `sucesso`, `perigo` ou `info` (cor da borda) |
+| `variante` | `padrao` (com contorno), `prateleira` (produtos da lista) ou `numero` (indicadores) |
 | `elemento` | Tag HTML usada: `article`, `section` ou `div` |
 
 Onde aparece:
@@ -506,11 +513,11 @@ Onde aparece:
 
 ### 4. `Etiqueta`
 
-Selo colorido com a situação do produto. Cada cor tem também um símbolo (✓, !, ✕), para não depender só da cor.
+Adesivo com a situação do produto. Só o que exige ação tem fundo colorido, e a situação está sempre escrita, para não depender só da cor.
 
 | Prop | Função |
 |---|---|
-| `children` | Texto, como "Vencido" ou "Vence em 12 dia(s)" |
+| `children` | Texto, como "Vencido" ou "Vence em 12 dias" |
 | `variante` | `ok`, `alerta`, `perigo` ou `neutro` |
 | `dica` | Explicação exibida ao parar o mouse |
 
@@ -518,7 +525,7 @@ Onde aparece:
 
 | Arquivo | Uso |
 |---|---|
-| `CartaoProduto.jsx` | Situação do estoque e da validade em cada cartão |
+| `CartaoProduto.jsx` | Avisos de estoque baixo, vencido ou a vencer em cada cartão |
 | `TabelaProdutos.jsx` | Coluna "Situação" |
 | `PaginaDetalhesProduto.jsx` | Cabeçalho dos detalhes |
 | `PaginaPainel.jsx` | Lista de produtos em alerta |
@@ -529,6 +536,9 @@ Não contam entre os quatro, mas seguem a mesma ideia de componentização:
 
 - `Layout`, `Menu` e `Rodape`: moldura igual em todas as páginas.
 - `CartaoProduto`, `TabelaProdutos` e `FormularioProduto`: combinam os componentes reutilizáveis.
+- `Prateleira`: mostra o produto apoiado na prateleira. Produto vencido perde a cor e produto esgotado fica quase transparente. O desenho vem do campo `imagem` do JSON; sem esse campo, é usado o desenho da categoria.
+- `EtiquetaPreco`: etiqueta de gôndola com o preço e o código de barras EAN-13, desenhado a partir do campo `codigo_barras`.
+- `NivelEstoque`: barra com a quantidade atual e um traço na posição do estoque mínimo.
 - `Alerta`: mensagens de sucesso, erro, aviso e informação.
 - `Carregando`: indicador animado de leitura de dados.
 - `ModalConfirmacao`: janela de confirmação para excluir.
@@ -779,14 +789,32 @@ O CSS segue a abordagem *mobile first*: o estilo base é o do celular, e as *med
 
 Cuidados aplicados:
 
-- Sem rolagem horizontal da página nas larguras 360, 768 e 1280 px (conferido em todas as páginas).
+- Sem rolagem horizontal da página nas larguras 360, 768 e 1280 px (conferido em todas as páginas) e também em 320, 1024 e 1440 px nas principais.
 - A tabela tem rolagem horizontal própria. Só ela rola, não a página.
-- Texto base de 16 px. Campos com 16 px evitam o zoom automático do iPhone.
-- Botões, links do menu e campos com área de toque de pelo menos 44 x 44 px.
+- Texto base de 18 px e nenhum texto de interface abaixo de 16 px. Campos com 18 px evitam o zoom automático do iPhone.
+- Botões, links do menu e campos com área de toque de pelo menos 44 px de altura.
 - Todos os campos têm `label`. O foco do teclado aparece com contorno azul.
-- Cores com contraste adequado. Algumas cores da versão anterior foram escurecidas para isso (veja `src/styles/variaveis.css`).
+- Cores com contraste adequado (veja `src/styles/variaveis.css`).
 - Link "Pular para o conteúdo" para quem usa teclado.
 - Animações reduzidas quando o sistema pede menos movimento.
+
+### Tipografia e espaçamento
+
+A família é a Archivo: normal nos textos e condensada na marca, nos preços e nos indicadores. As entrelinhas são múltiplas de 4 px e os espaços principais, múltiplos de 8 px. Os valores ficam em `src/styles/variaveis.css`.
+
+| Uso | Tamanho e entrelinha |
+|---|---|
+| Apoio, tabela e etiquetas | 16 / 24 px |
+| Texto, campos e botões | 18 / 28 px (botões 18 / 24 px) |
+| Nome do produto | 22 / 28 px |
+| Título de seção | 26 / 32 px no celular, 28 / 36 px nas demais telas |
+| Título de página | 32 / 40 px no celular, 40 / 48 px nas demais telas |
+| Números dos indicadores | 56 / 56 px |
+
+| Margem lateral | Celular | Tablet | Computador |
+|---|---|---|---|
+| Página | 16 px | 32 px | 48 px |
+| Dentro do cartão | 16 px | 16 px | 24 px |
 
 ### Celular (360 px)
 
